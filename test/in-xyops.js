@@ -10,10 +10,12 @@ const XYOPS = "http://localhost:5522/api";
 const command = process.argv[2];
 let session = {};
 
-async function api(path, body) {
-	const response = await fetch(`${XYOPS}/${path}`, { method: "POST", headers: { "content-type": "application/json", ...session }, body: JSON.stringify(body), signal: AbortSignal.timeout(90_000) });
+async function api(path, body, wait = 90_000) {
+	const response = await fetch(`${XYOPS}/${path}`, { method: "POST", headers: { "content-type": "application/json", ...session }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait) });
 	const answer = await response.json();
 	if (answer.code) throw new Error(`${path}: ${answer.code} ${answer.description}`);
+	const cookies = response.headers.getSetCookie().map((cookie) => cookie.split(";")[0]).join("; ");
+	if (cookies) session = { ...session, cookie: cookies };
 	return answer;
 }
 
@@ -28,13 +30,13 @@ const service = createServer((request, response) => {
 async function main() {
 	await new Promise((done) => service.listen(8099, "0.0.0.0", done));
 	for (let i = 0; ; i++) {
-		const login = await api("user/login", { username: "admin", password: "admin" }).catch((error) => error);
-		if (login.session_id) {
-			session = { "x-session-id": login.session_id, ...(login.csrf_token && { "x-csrf-token": login.csrf_token }) };
-			console.log("signed in");
+		const login = await api("user/login", { username: "admin", password: "admin" }, 5000).catch((error) => error);
+		if (login.username) {
+			if (login.csrf_token) session["x-csrf-token"] = login.csrf_token;
+			console.log(`signed in, session: ${Object.keys(session)}`);
 			break;
 		}
-		console.log(login.message ?? JSON.stringify(login));
+		console.log(login.message);
 		if (i > 30) throw login;
 		await new Promise((done) => setTimeout(done, 2000));
 	}
