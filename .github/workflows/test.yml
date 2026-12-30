@@ -21,4 +21,4 @@ jobs:
           -e XYOPS_base_app_url=http://localhost:5522 -p 5522:5522 -v "$PWD:/plugin:ro" ghcr.io/pixlcore/xyops:latest
       - run: node test/in-xyops.js ${{ inputs.published && '' || '"node /plugin/index.js"' }}
       - if: failure()
-        run: docker logs xyops | tail -50
+        run: docker logs xyops | tail -30; docker exec xyops sh -c 'tail -n 40 /opt/xyops/logs/*.log /opt/xyops/satellite/logs/*.log' | cut -c1-300 | tail -200

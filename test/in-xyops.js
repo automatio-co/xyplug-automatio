@@ -11,7 +11,7 @@ const command = process.argv[2];
 let session = {};
 
 async function api(path, body) {
-	const response = await fetch(`${XYOPS}/${path}`, { method: "POST", headers: { "content-type": "application/json", ...session }, body: JSON.stringify(body) });
+	const response = await fetch(`${XYOPS}/${path}`, { method: "POST", headers: { "content-type": "application/json", ...session }, body: JSON.stringify(body), signal: AbortSignal.timeout(90_000) });
 	const answer = await response.json();
 	if (answer.code) throw new Error(`${path}: ${answer.code} ${answer.description}`);
 	return answer;
@@ -31,9 +31,11 @@ async function main() {
 		const login = await api("user/login", { username: "admin", password: "admin" }).catch((error) => error);
 		if (login.session_id) {
 			session = { "x-session-id": login.session_id, ...(login.csrf_token && { "x-csrf-token": login.csrf_token }) };
+			console.log("signed in");
 			break;
 		}
-		if (i > 60) throw login;
+		console.log(login.message ?? JSON.stringify(login));
+		if (i > 30) throw login;
 		await new Promise((done) => setTimeout(done, 2000));
 	}
 	const { data } = JSON.parse(readFileSync(join(__dirname, "../xyops.json"), "utf8")).items[0];
@@ -49,7 +51,8 @@ async function main() {
 			// The server inside the container needs a moment after the start before it takes jobs.
 			const answer = await api("app/run_event/v1/wait", { id: event.id }).catch((error) => error);
 			if (answer.job) return answer.job;
-			if (i > 30) throw answer;
+			console.log(`run ${params.tool}: ${answer.message ?? JSON.stringify(answer)}`);
+			if (i > 10) throw answer;
 			await new Promise((done) => setTimeout(done, 2000));
 		}
 	};
