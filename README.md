@@ -11,7 +11,7 @@ Hand a task to an [Automatio](https://automatio.ai) agent from an event or a wor
 
 ## Requirements
 
-- `npx` (Node.js 20 or newer) on the server that runs the job. The official xyOps container has it.
+- `npx` (Node.js 20 or newer) and `git` on the server that runs the job. The official xyOps container has both.
 - An Automatio account and an API key. A new account starts with 1,000 free credits, no card needed. Each call uses credits. Prices: [automatio.ai/pricing](https://automatio.ai/pricing).
 
 ## Environment variables

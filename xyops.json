@@ -10,7 +10,7 @@
 				"title": "Automatio",
 				"enabled": true,
 				"type": "event",
-				"command": "npx -y @automatio-ai/xyplug-automatio@1.0.0",
+				"command": "npx -y github:automatio-co/xyplug-automatio#v1.0.1",
 				"script": "",
 				"groups": [],
 				"format": "",

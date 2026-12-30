@@ -89,8 +89,8 @@ test("a refusal says what fixes it", async (t) => {
 
 test("the listing matches the code", () => {
 	const { data } = JSON.parse(readFileSync(join(__dirname, "../xyops.json"), "utf8")).items[0];
-	const { name, version } = require("../package.json");
-	assert.equal(data.command, `npx -y ${name}@${version}`);
+	const { version } = require("../package.json");
+	assert.equal(data.command, `npx -y github:automatio-co/xyplug-automatio#v${version}`);
 	const code = readFileSync(plugin, "utf8");
 	for (const { id, fields } of data.params[0].data.tools) {
 		assert.ok(code.includes(`${id}:`), id);

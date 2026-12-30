@@ -1,6 +1,6 @@
 {
   "name": "@automatio-ai/xyplug-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatio plugin for xyOps: hand a task to an AI agent, search the web, read pages and take screenshots",
   "author": "Automatio (https://automatio.ai)",
   "license": "MIT",
