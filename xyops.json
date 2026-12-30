@@ -1,0 +1,73 @@
+{
+	"type": "xypdf",
+	"description": "xyOps Portable Data",
+	"version": "1.0",
+	"items": [
+		{
+			"type": "plugin",
+			"data": {
+				"id": "pautomatio",
+				"title": "Automatio",
+				"enabled": true,
+				"type": "event",
+				"command": "npx -y @automatio-ai/xyplug-automatio@1.0.0",
+				"script": "",
+				"groups": [],
+				"format": "",
+				"icon": "robot-outline",
+				"kill": "all",
+				"notes": "Hand a task in plain words to an AI agent, search the web, read a web page or take a screenshot. Needs the secret AUTOMATIO_API_KEY.",
+				"params": [
+					{
+						"id": "tool",
+						"title": "Tool",
+						"type": "toolset",
+						"caption": "What Automatio should do.",
+						"data": {
+							"default": "run_task",
+							"tools": [
+								{
+									"id": "run_task",
+									"title": "Run a Task",
+									"description": "An AI agent opens pages in a real browser, does research, writes and runs code, and brings back the finished result.",
+									"fields": [
+										{ "id": "goal", "title": "Task", "type": "textarea", "value": "", "caption": "What the agent should do, in plain words.", "required": true },
+										{ "id": "wait_minutes", "title": "Wait (Minutes)", "type": "text", "variant": "number", "range": "1 - 240 / 1", "value": 15, "caption": "How long the job waits for the answer. After that the job fails and the task goes on." },
+										{ "id": "continue_task", "title": "Continue Task", "type": "text", "value": "", "caption": "Optional ID of an earlier task that this one continues." }
+									]
+								},
+								{
+									"id": "search_web",
+									"title": "Search the Web",
+									"description": "Returns a list of results with title, address and description.",
+									"fields": [
+										{ "id": "query", "title": "Search", "type": "text", "value": "", "caption": "What to search for.", "required": true },
+										{ "id": "country", "title": "Country", "type": "text", "value": "", "caption": "Optional country code of two letters, for local results." }
+									]
+								},
+								{
+									"id": "read_page",
+									"title": "Read a Web Page",
+									"description": "Returns the title and the main text of a public web page.",
+									"fields": [
+										{ "id": "url", "title": "Page Address", "type": "text", "variant": "url", "value": "", "caption": "The address with https://", "required": true }
+									]
+								},
+								{
+									"id": "take_screenshot",
+									"title": "Take a Screenshot",
+									"description": "Attaches a picture of a public web page to the job.",
+									"fields": [
+										{ "id": "url", "title": "Page Address", "type": "text", "variant": "url", "value": "", "caption": "The address with https://", "required": true },
+										{ "id": "full_page", "title": "Whole Page", "type": "checkbox", "value": false, "caption": "The whole page instead of its first screen." },
+										{ "id": "filename", "title": "Filename", "type": "text", "value": "screenshot.png", "caption": "The name of the file." }
+									]
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	]
+}
