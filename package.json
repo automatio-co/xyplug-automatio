@@ -8,7 +8,7 @@
   "repository": { "type": "git", "url": "git+https://github.com/automatio-co/xyplug-automatio.git" },
   "bugs": "https://github.com/automatio-co/xyplug-automatio/issues",
   "bin": { "xyplug-automatio": "index.js" },
-  "files": ["index.js", "xyops.json", "logo.png"],
+  "files": ["index.js", "xyops.json"],
   "engines": { "node": ">=20" },
   "keywords": ["xyops", "automatio", "ai-agent", "automation"],
   "publishConfig": { "access": "public" },
